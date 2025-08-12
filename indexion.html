@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseño con Grid</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    .grid {
+      display: grid;
+      gap: 10px;
+      padding: 20px;
+    }
+
+    .item {
+      background: #ff8000;
+      color: white;
+      font-size: 1.5em;
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-areas:
+          "A B E"
+          "C D E";
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .A { grid-area: A; }
+      .B { grid-area: B; }
+      .C { grid-area: C; }
+      .D { grid-area: D; }
+      .E { grid-area: E; }
+    }
+
+    @media (max-width: 767px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid">
+  <div class="item A"><img src="charmander.png" alt="Imagen A"></div>
+  <div class="item B"><img src="bulbasaur.png" alt="Imagen B"></div>
+  <div class="item C"><img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/658.png" alt="Imagen C"></div>
+  <div class="item D"><img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/448.png" alt="Imagen D"></div>
+  <div class="item E"><img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/104.png" alt="Imagen E"></div>
+</div>
+
+</body>
+</html>
+
